@@ -36,14 +36,14 @@ const Sidebar: React.FC<SidebarProps> = ({ currentRole, activeTab, setActiveTab,
   }
 
   return (
-    <div className="w-64 h-screen bg-white border-r border-slate-200 flex flex-col fixed left-0 top-0 z-40">
-      <div className="p-6 flex items-center gap-3">
-        <div className="w-10 h-10 ieee-blue rounded-lg flex items-center justify-center">
-          <span className="text-white font-bold text-xl">A</span>
+    <div className="w-64 h-screen bg-black border-r border-gray-800 flex flex-col fixed left-0 top-0 z-40">
+      <div className="p-6 flex items-center gap-3 border-b border-gray-800">
+        <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+          <span className="text-black font-bold text-xl">A</span>
         </div>
         <div>
-          <h1 className="font-bold text-slate-800 text-lg leading-tight">ASCENDRA</h1>
-          <p className="text-[10px] text-slate-500 font-medium tracking-wider uppercase">IEEE Assessment</p>
+          <h1 className="font-bold text-white text-lg">ASCENDRA</h1>
+          <p className="text-xs text-gray-500 font-medium">IEEE Assessment</p>
         </div>
       </div>
 
@@ -52,9 +52,9 @@ const Sidebar: React.FC<SidebarProps> = ({ currentRole, activeTab, setActiveTab,
           <button
             key={item.id}
             onClick={() => setActiveTab(item.id)}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${activeTab === item.id
-              ? 'bg-blue-50 text-blue-600 font-semibold'
-              : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700'
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${activeTab === item.id
+              ? 'bg-white text-black font-semibold'
+              : 'text-gray-400 hover:bg-gray-900 hover:text-white'
               }`}
           >
             <item.icon size={20} />
@@ -63,16 +63,16 @@ const Sidebar: React.FC<SidebarProps> = ({ currentRole, activeTab, setActiveTab,
         ))}
       </nav>
 
-      <div className="p-4 border-t border-slate-100">
-        <div className="bg-slate-50 rounded-2xl p-4 mb-4">
-          <p className="text-[11px] text-slate-400 font-bold uppercase mb-2">Current Role</p>
+      <div className="p-4 border-t border-gray-800">
+        <div className="bg-gray-900 rounded-lg p-4 mb-4 border border-gray-800">
+          <p className="text-xs text-gray-500 font-semibold mb-2">Current Role</p>
           <div className="flex items-center gap-2">
-            <div className={`w-2 h-2 rounded-full ${currentRole === UserRole.EXECUTIVE ? 'bg-purple-500' : 'bg-green-500'}`}></div>
-            <span className="text-xs font-semibold text-slate-700">{currentRole}</span>
+            <div className={`w-2 h-2 rounded-full ${currentRole === UserRole.EXECUTIVE ? 'bg-orange-500' : 'bg-green-500'}`}></div>
+            <span className="text-sm font-semibold text-white">{currentRole}</span>
           </div>
         </div>
 
-        <button className="w-full flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-red-500 transition-colors text-sm font-medium">
+        <button className="w-full flex items-center gap-3 px-4 py-2 text-gray-400 hover:text-red-500 transition-colors text-sm font-medium">
           <LogOut size={18} />
           <span>Sign Out</span>
         </button>

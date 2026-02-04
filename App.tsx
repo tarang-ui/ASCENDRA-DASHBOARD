@@ -35,7 +35,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="flex bg-slate-50 min-h-screen">
+    <div className="flex bg-black min-h-screen">
       <Sidebar
         currentRole={currentRole}
         activeTab={activeTab}

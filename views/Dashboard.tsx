@@ -4,10 +4,11 @@ import {
   Flame, 
   Target, 
   Clock, 
-  ChevronRight,
   TrendingUp,
-  FileCheck2,
-  AlertCircle
+  Award,
+  BookOpen,
+  Plus,
+  CheckCircle2
 } from 'lucide-react';
 import GISCard from '../components/GISCard';
 import SkillRadar from '../components/SkillRadar';
@@ -15,108 +16,100 @@ import { MOCK_USER, MOCK_GOALS, MOCK_SKILLS, MOCK_CONTRIBUTIONS } from '../const
 
 const Dashboard: React.FC = () => {
   return (
-    <div className="p-8 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <div>
-          <h1 className="text-3xl font-black text-slate-900 leading-tight">Welcome back, {MOCK_USER.name}! 👋</h1>
-          <p className="text-slate-500 mt-1 font-medium">Your growth journey is progressing nicely. Here's your summary.</p>
-        </div>
-        <button className="ieee-blue text-white px-6 py-3 rounded-2xl font-bold text-sm shadow-lg shadow-blue-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2">
-          Log Today's Progress
-          <ChevronRight size={16} />
-        </button>
+    <div className="p-4 md:p-6 lg:p-8 space-y-6">
+      {/* Welcome Section */}
+      <div className="bg-gradient-to-r from-gray-900 to-black rounded-xl p-6 border border-gray-800">
+        <h1 className="text-2xl md:text-3xl font-bold text-white">Hello, {MOCK_USER.name}! 👋</h1>
+        <p className="text-gray-400 mt-2">Track your progress and achieve your goals</p>
       </div>
 
-      {/* Top Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <GISCard score={MOCK_USER.gisScore} />
-        
-        <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between">
-          <div className="flex justify-between items-start">
-            <h3 className="text-slate-500 text-xs font-bold uppercase tracking-wider">Current Streak</h3>
-            <div className="p-2 bg-orange-50 text-orange-500 rounded-xl">
-              <Flame size={18} fill="currentColor" />
+      {/* Quick Stats */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* GIS Score */}
+        <div className="bg-gradient-to-br from-gray-900 to-black rounded-xl p-5 border border-gray-800 hover:border-gray-700 transition-all">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm font-medium text-gray-400">GIS Score</span>
+            <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
+              <Award className="text-black" size={20} />
             </div>
           </div>
-          <div className="mt-4">
-            <p className="text-3xl font-black text-slate-800">{MOCK_USER.streak} Days</p>
-            <p className="text-xs text-slate-400 mt-1">Next milestone in 3 days</p>
-          </div>
-          <div className="mt-4 flex -space-x-2">
-            {[1, 2, 3, 4, 5].map(i => (
-              <div key={i} className={`w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-[10px] font-bold ${i <= 3 ? 'bg-orange-400 text-white' : 'bg-slate-100 text-slate-400'}`}>
-                {i}
-              </div>
-            ))}
-          </div>
+          <p className="text-4xl font-bold text-white">{MOCK_USER.gisScore}</p>
+          <p className="text-xs text-gray-500 mt-2">Your overall score</p>
         </div>
 
-        <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between">
-          <div className="flex justify-between items-start">
-            <h3 className="text-slate-500 text-xs font-bold uppercase tracking-wider">Growth Points</h3>
-            <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
-              <TrendingUp size={18} />
+        {/* Streak */}
+        <div className="bg-gradient-to-br from-gray-900 to-black rounded-xl p-5 border border-gray-800 hover:border-gray-700 transition-all">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm font-medium text-gray-400">Streak</span>
+            <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
+              <Flame className="text-black" size={20} />
             </div>
           </div>
-          <div className="mt-4">
-            <p className="text-3xl font-black text-slate-800">{MOCK_USER.points.contribution + MOCK_USER.points.learning + MOCK_USER.points.consistency}</p>
-            <p className="text-xs text-slate-400 mt-1">Total accumulated</p>
-          </div>
-          <div className="mt-4 flex items-center gap-1.5">
-            <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-              <div className="bg-blue-600 h-full" style={{ width: '65%' }}></div>
-            </div>
-            <span className="text-[10px] font-bold text-slate-400 whitespace-nowrap">LVL 4</span>
-          </div>
+          <p className="text-4xl font-bold text-white">{MOCK_USER.streak}</p>
+          <p className="text-xs text-gray-500 mt-2">Days in a row</p>
         </div>
 
-        <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm flex flex-col justify-between">
-          <div className="flex justify-between items-start">
-            <h3 className="text-slate-500 text-xs font-bold uppercase tracking-wider">Verification Status</h3>
-            <div className="p-2 bg-amber-50 text-amber-500 rounded-xl">
-              <FileCheck2 size={18} />
+        {/* Total Points */}
+        <div className="bg-gradient-to-br from-gray-900 to-black rounded-xl p-5 border border-gray-800 hover:border-gray-700 transition-all">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm font-medium text-gray-400">Total Points</span>
+            <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
+              <TrendingUp className="text-black" size={20} />
             </div>
           </div>
-          <div className="mt-4">
-            <p className="text-3xl font-black text-slate-800">2 Pending</p>
-            <p className="text-xs text-slate-400 mt-1">Requires Exec approval</p>
+          <p className="text-4xl font-bold text-white">{MOCK_USER.points.contribution + MOCK_USER.points.learning + MOCK_USER.points.consistency}</p>
+          <p className="text-xs text-gray-500 mt-2">Points earned</p>
+        </div>
+
+        {/* Pending Approvals */}
+        <div className="bg-gradient-to-br from-gray-900 to-black rounded-xl p-5 border border-gray-800 hover:border-gray-700 transition-all">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm font-medium text-gray-400">Pending</span>
+            <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
+              <Clock className="text-black" size={20} />
+            </div>
           </div>
-          <div className="mt-4">
-             <div className="flex items-center gap-1.5 text-amber-600 text-[11px] font-bold">
-               <AlertCircle size={14} />
-               <span>Avg. wait time: 1.2 days</span>
-             </div>
-          </div>
+          <p className="text-4xl font-bold text-white">2</p>
+          <p className="text-xs text-gray-500 mt-2">Awaiting approval</p>
         </div>
       </div>
 
-      {/* Main Content Sections */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-8">
-          <SkillRadar data={MOCK_SKILLS} />
-          
-          <div className="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-lg font-black text-slate-800">Recent Contributions</h3>
-              <button className="text-blue-600 text-xs font-bold hover:underline">View All</button>
+      {/* Main Content */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Left Column */}
+        <div className="lg:col-span-2 space-y-6">
+          {/* Skills */}
+          <div className="bg-gradient-to-br from-gray-900 to-black rounded-xl p-6 border border-gray-800">
+            <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+              <BookOpen size={20} className="text-green-500" />
+              Your Skills
+            </h2>
+            <SkillRadar data={MOCK_SKILLS} />
+          </div>
+
+          {/* Recent Activity */}
+          <div className="bg-gradient-to-br from-gray-900 to-black rounded-xl p-6 border border-gray-800">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-semibold text-white">Recent Activity</h2>
+              <button className="text-sm text-green-500 hover:text-green-400 font-medium">View All</button>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-3">
               {MOCK_CONTRIBUTIONS.map(c => (
-                <div key={c.id} className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl hover:bg-slate-100/80 transition-colors">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 ieee-blue/10 flex items-center justify-center rounded-xl">
-                      <Clock size={20} className="ieee-blue-text" />
+                <div key={c.id} className="flex items-center justify-between p-4 bg-black rounded-lg border border-gray-800 hover:border-gray-700 transition-all">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center">
+                      <Clock size={18} className="text-white" />
                     </div>
                     <div>
-                      <p className="font-bold text-slate-800 text-sm">{c.type}</p>
-                      <p className="text-xs text-slate-400">{c.description}</p>
+                      <p className="font-medium text-white text-sm">{c.type}</p>
+                      <p className="text-xs text-gray-500">{c.description}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-black text-slate-800">+{c.points}</p>
-                    <p className={`text-[10px] font-bold uppercase tracking-wider ${c.status === 'Verified' ? 'text-emerald-500' : 'text-amber-500'}`}>
+                    <p className="font-bold text-white">+{c.points}</p>
+                    <span className={`text-xs font-medium px-2 py-1 rounded ${c.status === 'Verified' ? 'bg-green-500 text-black' : 'bg-orange-500 text-black'}`}>
                       {c.status}
-                    </p>
+                    </span>
                   </div>
                 </div>
               ))}
@@ -124,45 +117,49 @@ const Dashboard: React.FC = () => {
           </div>
         </div>
 
-        <div className="space-y-8">
-          <div className="bg-white rounded-3xl p-6 border border-slate-100 shadow-sm">
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-lg font-black text-slate-800">Active Goals</h3>
-              <Target size={20} className="text-slate-300" />
+        {/* Right Column */}
+        <div className="space-y-6">
+          {/* Goals */}
+          <div className="bg-gradient-to-br from-gray-900 to-black rounded-xl p-6 border border-gray-800">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+                <Target size={20} className="text-green-500" />
+                My Goals
+              </h2>
             </div>
-            <div className="space-y-6">
+            <div className="space-y-4">
               {MOCK_GOALS.map(goal => (
-                <div key={goal.id} className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <p className="text-sm font-bold text-slate-700">{goal.title}</p>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{goal.category}</span>
+                <div key={goal.id} className="p-3 bg-black rounded-lg border border-gray-800">
+                  <div className="flex justify-between items-start mb-2">
+                    <p className="text-sm font-medium text-white">{goal.title}</p>
+                    <span className="text-xs text-gray-500 bg-gray-900 px-2 py-1 rounded">{goal.category}</span>
                   </div>
-                  <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                    <div className="bg-blue-600 h-full transition-all duration-1000" style={{ width: `${goal.progress}%` }}></div>
+                  <div className="w-full bg-gray-800 h-2 rounded-full overflow-hidden mb-2">
+                    <div className="bg-green-500 h-full transition-all" style={{ width: `${goal.progress}%` }}></div>
                   </div>
                   <div className="flex justify-between items-center">
-                    <p className="text-[10px] font-medium text-slate-400">Due: {goal.deadline}</p>
-                    <p className="text-[10px] font-black text-blue-600">{goal.progress}%</p>
+                    <p className="text-xs text-gray-500">Due: {goal.deadline}</p>
+                    <p className="text-xs font-semibold text-green-500">{goal.progress}%</p>
                   </div>
                 </div>
               ))}
             </div>
-            <button className="w-full mt-8 py-3 bg-slate-50 hover:bg-slate-100 rounded-2xl text-slate-600 font-bold text-xs transition-colors border border-dashed border-slate-200">
-              + Create New Goal
+            <button className="w-full mt-4 py-3 bg-white hover:bg-gray-200 text-black rounded-lg font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+              <Plus size={18} />
+              Add New Goal
             </button>
           </div>
 
-          <div className="bg-gradient-to-br from-indigo-600 to-blue-700 rounded-3xl p-6 text-white relative overflow-hidden">
-            <div className="relative z-10">
-              <h3 className="font-black text-xl mb-2 italic">Daily Reflection</h3>
-              <p className="text-blue-100 text-sm leading-relaxed mb-6 opacity-80">
-                "Small steps in the right direction can turn out to be the biggest steps of your life."
-              </p>
-              <button className="bg-white/20 backdrop-blur-md hover:bg-white/30 text-white border border-white/30 px-6 py-3 rounded-2xl text-xs font-bold transition-all w-full">
-                Write Today's Log
-              </button>
-            </div>
-            <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+          {/* Quick Action */}
+          <div className="bg-gradient-to-br from-green-600 to-green-700 rounded-xl p-6 text-white border border-green-500">
+            <h3 className="font-semibold text-lg mb-2">Log Your Progress</h3>
+            <p className="text-green-100 text-sm mb-4">
+              Keep your streak going! Log today's activities and earn points.
+            </p>
+            <button className="w-full bg-white text-green-700 hover:bg-gray-100 py-3 rounded-lg font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+              <CheckCircle2 size={18} />
+              Log Activity
+            </button>
           </div>
         </div>
       </div>
